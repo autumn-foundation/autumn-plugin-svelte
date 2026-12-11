@@ -231,8 +231,9 @@ Open <http://127.0.0.1:3000>. See
 ## Tests
 
 ```sh
-cargo test                                               # unit, doc and example tests
-cargo test --test browser -- --ignored --test-threads=1  # Chromium tests
+cargo xtask test      # unit, doc and example tests
+cargo xtask browser   # Chromium tests
+cargo xtask ci        # each CI gate, in order
 ```
 
 ## Design

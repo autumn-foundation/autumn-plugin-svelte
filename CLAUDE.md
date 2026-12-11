@@ -19,12 +19,15 @@ Svelte 5 islands for `autumn-web` 0.11.
 
 ## Commands
 
-- Lint: `cargo fmt --all && cargo clippy --all-targets -- -D warnings`
-- Test: `cargo test`
-- Browser tests: `cargo test --test browser -- --ignored --test-threads=1`
+CI runs each gate through `cargo xtask <task>` (`xtask/src/repo.rs`). `cargo xtask list` shows the commands. `cargo xtask ci` runs all CI tasks in order. A new CI step is a task plus one `run: cargo xtask <task>` line. Do not put logic in the YAML.
+
+- Lint: `cargo fmt --all && cargo xtask clippy`
+- Test: `cargo xtask test`
+- Browser tests: `cargo xtask browser`
   (screenshots of failures go to `target/system-tests/`)
-- Docs: `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps`
-- Rebuild the bundle: `cd frontend && npm ci && npm run build`
+- Docs: `cargo xtask doc`
+- Rebuild the bundle: `cd frontend && npm ci && npm run build`.
+  `cargo xtask bundle-check` rebuilds it and fails on a change.
 
 ## Rules
 
