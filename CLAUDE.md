@@ -1,6 +1,6 @@
 # CLAUDE.md: autumn-plugin-svelte
 
-Svelte 5 islands for `autumn-web` 0.11.
+Svelte 5 islands for `autumn-web` 0.12.
 
 ## Layout
 
